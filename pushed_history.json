@@ -525,6 +525,81 @@
       "title": "让 FridgeGuard 与 SolarSaga 的可维修性可被第三方读到",
       "urls": [],
       "pushed": "2026-11-23"
+    },
+    {
+      "title": "HPQ Silicon —— 84 颗 21700 硅负极电芯装进防护箱，给 Starlink Mini 做 1.95 kWh 专用电源",
+      "urls": [
+        "https://hpqsilicon.com/press-release/2-kwh-power-system-designed-for-starlink-mini/",
+        "https://hpqsilicon.com/press-release/hpq-secures-500-additional-endura-minimax-power-systems/"
+      ],
+      "pushed": "2026-11-30"
+    },
+    {
+      "title": "EcoFlow —— STREAM 5000 把 5 kWh 压进 45.4 kg 单机，双泄压阀替掉行业单阀",
+      "urls": [
+        "https://eu.ecoflow.com/products/stream-series-solar-battery",
+        "https://www.bluetti.com/",
+        "https://www.ecoflow.com/de/stream-series-balkonkraftwerk-mit-speicher/specs",
+        "https://zendure.com/"
+      ],
+      "pushed": "2026-11-30"
+    },
+    {
+      "title": "LG Energy Solution —— JF3 LINK 用美国产 LFP 把场站级能量密度抬 26%，热障做防蔓延",
+      "urls": [
+        "https://news.lgensol.com/company-news/press-releases/5631/"
+      ],
+      "pushed": "2026-11-30"
+    },
+    {
+      "title": "亿纬锂能 EVE —— S5-1P 在 20 尺柜里做 5 MWh/1P，调频电芯 395 Wh/L 不析金属锂",
+      "urls": [
+        "https://www.prnewswire.com/news-releases/eve-energy-predstavuje-v-svetovej-premiere-na-vetrhu-re-2026-komplexne-portfolio-bateriovych-uloisk-pre-ai-datove-centra-302950856.html"
+      ],
+      "pushed": "2026-11-30"
+    },
+    {
+      "title": "国轩高科 —— 钠晨做到 20,000 次循环，10 MWh 长时旗舰用模组级分离加三级消防",
+      "urls": [
+        "https://news.sohu.com/a/1105798058_121819303"
+      ],
+      "pushed": "2026-11-30"
+    },
+    {
+      "title": "宁德时代 —— TENER Sodium 完整规格落地：0.25P 下单位能量产热比 LFP 低 27.2%",
+      "urls": [
+        "https://news.smm.cn/live/detail/3CZPJ23HXF2X6KJSRPDNIGOSORVBEWTACP4YCMI"
+      ],
+      "pushed": "2026-11-30"
+    },
+    {
+      "title": "长安汽车 —— 金钟罩固态 350 Wh/kg 靠高压实一体化复合电极，过 200 ℃ 热箱与 10 针针刺",
+      "urls": [
+        "https://m.sohu.com/a/1108002600_121850794/"
+      ],
+      "pushed": "2026-11-30"
+    },
+    {
+      "title": "亨斯迈 Huntsman —— SHOKLESS 用一套聚氨酯发泡顶掉灌封四件事：隔热、支撑、轻量、快固",
+      "urls": [
+        "https://libattery.m.ofweek.com/2026-11/ART-36008-8210-30713442.html"
+      ],
+      "pushed": "2026-11-30"
+    },
+    {
+      "title": "用 MiniMax 的\"终端专用口 + 箱内收纳位\"重做 Explorer 的场景包",
+      "urls": [],
+      "pushed": "2026-11-30"
+    },
+    {
+      "title": "给 SolarVault / HomePower 补双泄压路径与鼓胀约束",
+      "urls": [],
+      "pushed": "2026-11-30"
+    },
+    {
+      "title": "让 FridgeGuard / SolarSaga 的间距设计跟着钠电产热数据走",
+      "urls": [],
+      "pushed": "2026-11-30"
     }
   ]
 }
