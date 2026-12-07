@@ -600,6 +600,84 @@
       "title": "让 FridgeGuard / SolarSaga 的间距设计跟着钠电产热数据走",
       "urls": [],
       "pushed": "2026-11-30"
+    },
+    {
+      "title": "Marstek —— 用一个 SmartBox 把单相阳台电池搬上三相，10.8 kW / 30 kWh 直连全屋",
+      "urls": [
+        "https://marstekenergy.com/products/marstek-venus-g",
+        "https://www.ess-news.com/2026/12/03/marstek-pushes-plug-in-batteries-into-three-phase-whole-home-systems-with-new-smartbox/"
+      ],
+      "pushed": "2026-12-07"
+    },
+    {
+      "title": "OneHo —— P8000 Max / Neo 把插电电池、阳台光伏与全屋配电接成一条升级路径",
+      "urls": [
+        "https://www.businesswire.com/news/home/20261203035872/en/From-Plug-In-Battery-to-Whole-Home-Energy-OneHo-Showcases-the-Solar-Arc-P8000-Max-Neo-Series-at-Sustainable-Solutions-Dsseldorf-2026",
+        "https://www.oneho-pe.com/SolarArcP2700Pro/"
+      ],
+      "pushed": "2026-12-07"
+    },
+    {
+      "title": "三星 SDI —— SBB 2.0 用美国产 273Ah 方形 LFP 出货，逐芯隔热加 LSFT 一起上",
+      "urls": [
+        "https://m.koreaherald.com/article/10957886",
+        "https://samsungsdi.com/sdi-now/sdi-news/5149.html"
+      ],
+      "pushed": "2026-12-07"
+    },
+    {
+      "title": "Hoymiles —— HoyUltra 522A 单柜做到 125 kW / 522 kWh，PCS 与热管理一起沉到柜底",
+      "urls": [
+        "https://www.pv-magazine-australia.com/2026/12/01/hoymiles-launches-125-kw-522-kwh-four-hour-ci-storage-system/"
+      ],
+      "pushed": "2026-12-07"
+    },
+    {
+      "title": "海博思创 —— 把 35 kV 固态变压器摆到储能舱旁边，AIDC 走中压直流",
+      "urls": [
+        "https://www.hyperstrong.com/en/news/company-news/104",
+        "https://www.hyperstrong.com/news/company-news/204"
+      ],
+      "pushed": "2026-12-07"
+    },
+    {
+      "title": "舍弗勒 Schaeffler —— 45 kWh 全固态模组把 5 MPa 液压加压单元塞进模组中央",
+      "urls": [
+        "https://monoist.itmedia.co.jp/mn/spv/2612/03/news047.html",
+        "https://www.lartnec.jp/blog/?p=3507"
+      ],
+      "pushed": "2026-12-07"
+    },
+    {
+      "title": "三星 SDI —— 单分子层涂层把无负极钠金属电池寿命拉长约 18 倍",
+      "urls": [
+        "https://samsungsdi.com/sdi-now/sdi-news/5142.html",
+        "https://www.ess-news.com/2026/12/01/samsung-sdi-announces-breakthrough-in-extending-sodium-ion-battery-lifespan/"
+      ],
+      "pushed": "2026-12-07"
+    },
+    {
+      "title": "华为 —— 巨鲸电池平台把气凝胶与云母板做到\"一芯一隔离\"，底护叠到五层",
+      "urls": [
+        "https://allright-ev.com/news/news-f207f657",
+        "https://m.weibo.cn/detail/5371291670418078"
+      ],
+      "pushed": "2026-12-07"
+    },
+    {
+      "title": "用 Marstek 的\"外挂接线盒\"思路给 HomePower 做三相过渡件",
+      "urls": [],
+      "pushed": "2026-12-07"
+    },
+    {
+      "title": "按 Hoymiles 的柜底维护逻辑重排 SolarVault 的检修面",
+      "urls": [],
+      "pushed": "2026-12-07"
+    },
+    {
+      "title": "借舍弗勒的常驻加压与三星 SDI 的界面涂层，为 Explorer 的下一代电芯预留结构余量",
+      "urls": [],
+      "pushed": "2026-12-07"
     }
   ]
 }
