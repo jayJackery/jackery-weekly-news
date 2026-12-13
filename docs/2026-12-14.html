@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>[行业资讯] 储能结构周报（2026-12-14）</title>
+<script>
+(function(){
+  var K='weekly-theme', root=document.documentElement;
+  try{
+    var s=localStorage.getItem(K);
+    if(s==='dark'||s==='light')root.setAttribute('data-theme',s);
+  }catch(e){}
+  function wire(){
+    var b=document.getElementById('themebtn');
+    if(!b)return;
+    var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+    function cur(){
+      return root.getAttribute('data-theme')||((mq&&mq.matches)?'dark':'light');
+    }
+    function paint(){b.textContent=(cur()==='dark')?'浅色':'深色';}
+    b.addEventListener('click',function(){
+      var next=(cur()==='dark')?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{localStorage.setItem(K,next);}catch(e){}
+      paint();
+    });
+    b.hidden=false;
+    paint();
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',wire);
+  }else{
+    wire();
+  }
+})();
+</script>
+
+<style>
+:root {
+  --fg:#1f2328; --muted:#656d76; --line:#e7d9cf; --link:#bc4c00;
+  --bg:#fff; --code:#faf1ea; --accent:#bc4c00;
+  --tint:#fdf6f0; --accent-soft:#fdf3ec; --line-2:#f0e2d8;
+  color-scheme: light;
+}
+/* 没有显式选择时跟随系统。`:root:not([data-theme])` 与下面的 `:root[data-theme=…]`
+   特异性相同（都是 0,2,0），所以**顺序决定胜负** —— 显式那两条必须在文档里靠后，
+   否则点了按钮不生效。 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --fg:#e6edf3; --muted:#8b949e; --line:#3a2a1e; --link:#f0883e;
+    --bg:#16100c; --code:#1c130d; --accent:#f0883e;
+    --tint:#221812; --accent-soft:#25150a; --line-2:#3a2a1e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fg:#e6edf3; --muted:#8b949e; --line:#3a2a1e; --link:#f0883e;
+  --bg:#16100c; --code:#1c130d; --accent:#f0883e;
+  --tint:#221812; --accent-soft:#25150a; --line-2:#3a2a1e;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --fg:#1f2328; --muted:#656d76; --line:#e7d9cf; --link:#bc4c00;
+  --bg:#fff; --code:#faf1ea; --accent:#bc4c00;
+  --tint:#fdf6f0; --accent-soft:#fdf3ec; --line-2:#f0e2d8;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 820px; margin: 0 auto; padding: 22px 20px 72px; }
+nav.top {
+  display: flex; gap: 12px; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 26px;
+  font-size: 14px;
+}
+nav.top .disabled { color: var(--muted); }
+h1 { font-size: 23px; line-height: 1.45; margin: 0 0 6px; }
+h2 {
+  font-size: 19px; margin: 38px 0 10px; padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+h3 { font-size: 16.5px; margin: 26px 0 4px; }
+p, li { word-break: break-word; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+blockquote {
+  margin: 0 0 22px; padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--line); color: var(--muted);
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
+code, pre { background: var(--code); border-radius: 6px; }
+pre { padding: 12px; overflow-x: auto; font-size: 13px; }
+strong { font-weight: 600; }
+footer {
+  margin-top: 52px; padding-top: 16px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 13px;
+}
+.archive { list-style: none; padding: 0; margin: 8px 0 0; }
+.archive li {
+  display: flex; gap: 14px; align-items: baseline;
+  padding: 12px 0; border-bottom: 1px solid var(--line);
+}
+.archive .d { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.archive .sub { color: var(--muted); font-size: 13px; }
+.archive .none { color: var(--muted); }
+.archive .subwrap { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.pchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pchip {
+  font-size: 12px; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--tint); color: var(--fg);
+}
+.pchip .pchip-m { color: var(--muted); }
+.pchip:hover { text-decoration: none; border-color: var(--accent); }
+.index-layout { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 72px; align-items: start; }
+.archive-col { min-width: 0; max-width: 520px; }
+.timeline { min-width: 0; color: var(--muted); }
+.timeline h2 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 2px 0 10px; letter-spacing: .04em; }
+.cal-switch { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.cal-title { font-size: 12.5px; font-weight: 600; color: var(--fg); }
+.cal-nav {
+  font: inherit; font-size: 14px; line-height: 1; width: 26px; height: 26px;
+  border: 1px solid var(--line-2); border-radius: 7px; background: transparent;
+  color: var(--muted); cursor: pointer;
+}
+.cal-nav:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.cal-nav:disabled { opacity: .35; cursor: default; }
+.cal-month { display: none; border: 1px solid var(--line-2); border-radius: 10px; background: transparent; padding: 10px 10px 7px; }
+.cal-month.active { display: block; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal-week span { text-align: center; font-size: 9.5px; color: var(--muted); }
+.cal-day { position: relative; min-height: 32px; border-radius: 6px; padding: 3px 2px; }
+.cal-day.empty { visibility: hidden; }
+.cal-day.has { background: var(--code); }
+.cal-num { display: block; text-align: center; font-size: 10px; color: var(--muted); }
+.dots { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 4px; }
+.dot-item { position: relative; display: inline-flex; }
+.dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.dot.fallback { background: transparent; border: 1.5px solid var(--muted); }
+.dot.more { width: auto; height: auto; background: none !important; color: var(--muted); font-size: 8.5px; }
+.dot-card {
+  display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  width: 250px; z-index: 30; background: var(--bg); border: 1px solid var(--line-2);
+  border-radius: 10px; box-shadow: 0 8px 24px rgba(60,30,10,.14); padding: 10px 12px;
+  flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.5;
+}
+.dot-item:hover .dot-card { display: flex; }
+.dc-head { display: flex; align-items: center; gap: 6px; }
+.dc-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.dc-brand { font-weight: 600; }
+.dc-model { color: var(--muted); }
+.dc-title { font-weight: 600; }
+.dc-point { color: var(--fg); }
+.dc-feat { color: var(--muted); border-left: 2px solid var(--accent); padding-left: 8px; }
+.dc-date { color: var(--muted); font-size: 11px; }
+
+/* ---------------- 图文版 / 文字版 切换（纯 CSS，不用 JS） ----------------
+   兄弟选择器 `~` 要求 radio 必须排在 .view / .vswitch **前面**，且同为 .wrap 的子元素。
+   用 radio 而不是一段 JS：邮件客户端、RSS 阅读器、企业策略下 JS 可能被禁，
+   而这几类正是本报告的读者可能遇到的环境。代价是**选择不会跨页记住**。
+   ⚠️ 这段注释里不要写出尖括号标签名 —— `_PAGE_CSS` 是内联进 `<style>` 的，
+   一旦出现结束标签就会把整个样式块提前截断。见下方 `_theme_script_is_safe` 的守卫。 */
+.vmode { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.has-toggle .view { display: none; }
+.has-toggle #v-rich:checked ~ .view-rich { display: block; }
+.has-toggle #v-plain:checked ~ .view-plain { display: block; }
+/* ⚠️ 控件行必须是 radio 的**后置兄弟**，`~` 才够得到；标签再嵌一层 .vswitch 不影响，
+   但选择器要写成 `~ .ctrls label[…]`，不能写成 `~ .vswitch label[…]`。 */
+.ctrls {
+  display: flex; justify-content: flex-end; align-items: center;
+  gap: 9px; margin: -10px 0 18px;
+}
+.vswitch { display: flex; }
+.vswitch label {
+  cursor: pointer; font-size: 13px; padding: 5px 14px; user-select: none;
+  border: 1px solid var(--line); color: var(--muted); background: var(--bg);
+}
+.vswitch label:first-of-type { border-radius: 999px 0 0 999px; }
+.vswitch label:last-of-type { border-radius: 0 999px 999px 0; border-left: 0; }
+.has-toggle #v-rich:checked ~ .ctrls label[for="v-rich"],
+.has-toggle #v-plain:checked ~ .ctrls label[for="v-plain"] {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+/* 无 JS 时按钮保持 hidden，不显示一个点了没反应的假按钮。 */
+.themebtn {
+  font: inherit; font-size: 13px; padding: 5px 14px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--bg); color: var(--muted); white-space: nowrap;
+}
+.themebtn:hover { color: var(--fg); border-color: var(--muted); }
+.themebtn[hidden] { display: none; }
+
+/* ---------------- 报告头 ---------------- */
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--tint), var(--bg) 72%);
+  border: 1px solid var(--line); border-radius: 18px;
+  padding: 28px 26px 22px; margin-bottom: 24px;
+  box-shadow: 0 8px 28px rgba(31,35,40,.045);
+}
+.hero::after {
+  content: ""; position: absolute; width: 180px; height: 180px; right: -55px; top: -75px;
+  border: 1px solid var(--line); border-radius: 50%; opacity: .55;
+  box-shadow: 0 0 0 22px var(--bg), 0 0 0 23px var(--line), 0 0 0 48px var(--bg), 0 0 0 49px var(--line);
+  pointer-events: none;
+}
+.hero .kicker {
+  font-size: 12.5px; font-weight: 600; letter-spacing: .1em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.hero h1 { position: relative; z-index: 1; margin: 0 0 14px; line-height: 1.3; }
+.hero h1 .h1a { font-size: 19px; font-weight: 500; }
+.hero h1 .h1b {
+  font-size: 27px; font-weight: 700; margin-left: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.hero .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero .lead { margin-top: 15px; padding-top: 14px; border-top: 1px solid var(--line); }
+.hero .lead p { margin: 0 0 8px; font-size: 15px; }
+.hero .lead p:last-child { margin-bottom: 0; }
+.chip {
+  font-size: 12.5px; padding: 3px 11px; border-radius: 999px;
+  background: var(--bg); border: 1px solid var(--line); color: var(--muted);
+}
+
+/* ---------------- 目录 ---------------- */
+.toc {
+  border: 1px solid var(--line); border-radius: 12px; background: var(--tint);
+  padding: 15px 19px; margin-bottom: 24px;
+}
+.toc-t {
+  font-size: 12.5px; color: var(--muted); letter-spacing: .06em; margin-bottom: 9px;
+}
+.toc ul { list-style: none; padding: 0; margin: 0; }
+.toc li { margin: 7px 0; }
+.toc a { display: flex; gap: 10px; align-items: baseline; }
+.toc a:hover { text-decoration: none; }
+.toc a:hover .toc-t2 { text-decoration: underline; }
+.toc .tn {
+  flex: none; width: 20px; height: 20px; border-radius: 6px;
+  background: var(--bg); border: 1px solid var(--line); color: var(--accent);
+  font-size: 12px; font-weight: 600; line-height: 19px; text-align: center;
+}
+.toc .toc-t2 { font-size: 14.5px; color: var(--fg); }
+.toc .tc { margin-left: auto; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+
+/* ---------------- 左侧固定目录（宽屏） ----------------
+   宽屏时把目录从正文顶部挪到左边固定住，读到哪儿都能直接跳到别的章节。
+   窄屏放不下侧栏，退回正文顶部那一份 —— 两份目录在 DOM 里都在，靠媒体查询
+   保证任何宽度下**只有一份可见**。纯 CSS，不依赖 JS。
+
+   侧栏只能放在 `.view-rich` 里：文字版的锚点前缀是 `p-`，侧栏若在视图外面、
+   链接却写 `#sec-N`，切到文字版就成了点了没反应的死链。放在里面则随视图一起
+   显隐 —— 这正是想要的。 */
+.toc-side { display: none; }
+@media (min-width: 1320px) {
+  .toc-side {
+    display: block; position: fixed; z-index: 5;
+    top: 24px; left: max(16px, calc(50% - 636px));
+    width: 216px; max-height: calc(100vh - 48px);
+    overflow-y: auto; margin-bottom: 0;
+  }
+  .toc-inline { display: none; }
+}
+/* 点目录跳过去之后，给落地的那一节一个可见的边 —— 否则读者不知道自己跳到了哪儿。 */
+section.card:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* ---------------- 板块卡片 ---------------- */
+section[id] { scroll-margin-top: 16px; }
+.card {
+  border: 1px solid var(--line); border-radius: 16px;
+  padding: 21px 22px 17px; margin-bottom: 24px;
+  background: color-mix(in srgb, var(--bg) 94%, var(--tint));
+  box-shadow: 0 5px 20px rgba(31,35,40,.035);
+}
+.sec-head { display: flex; align-items: center; gap: 11px; margin: 0 0 17px; padding-bottom: 13px; border-bottom: 1px solid var(--line-2); }
+.sec-num {
+  flex: none; width: 30px; height: 30px; border-radius: 9px;
+  background: var(--accent); color: #fff; font-size: 15px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+.sec-title { font-size: 18.5px; font-weight: 600; line-height: 1.4; }
+.sec-count { margin-left: auto; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+
+/* ---------------- 条目 ---------------- */
+.entry {
+  padding: 17px 18px 15px; margin: 13px 0 0;
+  border: 1px solid var(--line-2); border-left: 3px solid var(--accent);
+  border-radius: 11px; background: var(--bg);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.entry:hover { border-color: var(--line); box-shadow: 0 7px 22px rgba(31,35,40,.065); transform: translateY(-1px); }
+.entry-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; margin: 0 0 11px; font-size: 16.5px; line-height: 1.55; font-weight: 600; }
+.entry-head .idx {
+  display: inline-block; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 5px; background: var(--tint); border: 1px solid var(--line);
+  color: var(--muted); font-size: 11.5px; font-weight: 600;
+  line-height: 17px; text-align: center; vertical-align: 2px; margin-right: 7px;
+}
+.entry-head .vendor { color: var(--accent); display: inline-block; padding: 1px 8px; border-radius: 6px; background: var(--accent-soft); font-size: 13px; letter-spacing: .02em; }
+.entry-head .etitle { font-weight: 600; }
+.entry-head .dash { color: var(--muted); font-weight: 400; }
+.rbadge {
+  display: inline-block; padding: 2px 12px; border-radius: 999px;
+  background: var(--tint); border: 1px solid var(--line);
+  color: var(--accent); font-size: 14px; font-weight: 600;
+}
+.pts { list-style: none; padding: 0; margin: 0 0 4px; }
+.pts li { position: relative; padding-left: 17px; margin: 7px 0; }
+.pts li::before {
+  content: ""; position: absolute; left: 3px; top: .68em;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--muted); opacity: .55;
+}
+.entry .src {
+  margin: 12px 0 0; padding-top: 9px; border-top: 1px dotted var(--line);
+  font-size: 13px; color: var(--muted); line-height: 1.9;
+}
+.entry .src .lbl { font-weight: 600; color: var(--muted); }
+.entry .feat {
+  margin: 11px 0 2px; padding: 10px 14px;
+  border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
+  background: var(--accent-soft); font-size: 14.5px;
+}
+.entry .feat .lbl { color: var(--accent); font-weight: 700; margin-right: 6px; }
+.entry .src a { display: inline-block; margin: 1px 3px 1px 0; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--tint); font-size: 12px; }
+.entry .src a:hover { border-color: var(--accent); text-decoration: none; }
+
+/* ---------------- 板块五：建议 ---------------- */
+.advice { list-style: none; padding: 0; margin: 0; counter-reset: adv; }
+.advice li {
+  counter-increment: adv; position: relative;
+  padding: 13px 0 13px 40px; border-top: 1px dashed var(--line);
+}
+.advice li:first-child { border-top: 0; }
+.advice li::before {
+  content: counter(adv); position: absolute; left: 0; top: 13px;
+  width: 25px; height: 25px; border-radius: 8px;
+  background: var(--tint); border: 1px solid var(--line); color: var(--accent);
+  font-size: 13px; font-weight: 700; line-height: 24px; text-align: center;
+}
+.advice .adv-lead { margin: 0 0 6px; font-weight: 600; font-size: 15.5px; }
+.advice p { margin: 0; }
+.signoff {
+  margin: 14px 0 0; padding-top: 10px; border-top: 1px dotted var(--line);
+  color: var(--muted); font-size: 12.5px;
+}
+
+@media (max-width: 760px) {
+  .index-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 16px 15px 56px; }
+  .archive li { flex-direction: column; gap: 2px; }
+  .card { padding: 15px 13px 12px; }
+  .entry { padding: 14px 13px 12px; }
+  .hero { padding: 19px 16px 16px; }
+  .hero h1 .h1b { font-size: 23px; margin-left: 8px; }
+  .sec-count { display: none; }
+  .toc .tc { display: none; }
+  .entry-head { font-size: 15.5px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap has-toggle">
+<nav class="top"><a href="2026-12-07.html">← 上一期</a><a href="index.html">全部往期</a><span class="disabled">下一期 →</span></nav>
+<input type="radio" name="view" id="v-rich" class="vmode" checked><input type="radio" name="view" id="v-plain" class="vmode"><div class="ctrls"><span class="vswitch"><label for="v-rich">图文版</label><label for="v-plain">文字版</label></span><button type="button" class="themebtn" id="themebtn" hidden>深色</button></div><div class="view view-rich"><main><header class="hero"><div class="kicker">储能结构周报</div><h1>2026-12-14</h1><div class="meta"><span class="chip">本期 14 条</span><span class="chip">覆盖周期：2026-12-07 ~ 2026-12-14</span><span class="chip">面向储能结构工程师</span></div></header><aside class="toc toc-side" aria-label="本期目录"><div class="toc-t">本期目录</div><ul><li><a href="#sec-1"><span class="tn">一</span><span class="toc-t2">便携&amp;阳台储能竞品动态</span><span class="tc">3 条</span></a></li><li><a href="#sec-2"><span class="tn">二</span><span class="toc-t2">户用&amp;工商业储能与大机动态</span><span class="tc">4 条</span></a></li><li><a href="#sec-3"><span class="tn">三</span><span class="toc-t2">电池与材料技术突破</span><span class="tc">4 条</span></a></li><li><a href="#sec-4"><span class="tn">四</span><span class="toc-t2">安规与政策大事件</span><span class="tc">3 个地区</span></a></li><li><a href="#sec-5"><span class="tn">五</span><span class="toc-t2">对华宝新能（Jackery）结构与产品定义的启发</span><span class="tc">3 条</span></a></li></ul></aside><div class="toc toc-inline"><div class="toc-t">本期目录</div><ul><li><a href="#sec-1"><span class="tn">一</span><span class="toc-t2">便携&amp;阳台储能竞品动态</span><span class="tc">3 条</span></a></li><li><a href="#sec-2"><span class="tn">二</span><span class="toc-t2">户用&amp;工商业储能与大机动态</span><span class="tc">4 条</span></a></li><li><a href="#sec-3"><span class="tn">三</span><span class="toc-t2">电池与材料技术突破</span><span class="tc">4 条</span></a></li><li><a href="#sec-4"><span class="tn">四</span><span class="toc-t2">安规与政策大事件</span><span class="tc">3 个地区</span></a></li><li><a href="#sec-5"><span class="tn">五</span><span class="toc-t2">对华宝新能（Jackery）结构与产品定义的启发</span><span class="tc">3 条</span></a></li></ul></div><section class="card" id="sec-1"><div class="sec-head"><span class="sec-num">一</span><span class="sec-title">便携&amp;阳台储能竞品动态</span><span class="sec-count">3 条</span></div><article class="entry">
+<h3 class="entry-head" id="item-1-1"><span class="idx">1</span><span class="vendor">BLUETTI</span><span class="dash"> —— </span><span class="etitle">Elite 200 mini 把 2 kWh 压进 22.9 L，代价是输出降到 1.5 kW</span></h3>
+<ul class="pts">
+<li><strong>容量与电芯</strong>：2,009.6 Wh 磷酸铁锂，标称 6,000 次以上循环，官方折算约 17 年使用</li>
+<li><strong>体积重量</strong>：22.9 L、18.8 kg（41.4 lb），相比 Elite 200 V2 体积减 19%、重量减 22%</li>
+<li><strong>输出</strong>：1,500 W 连续 AC，Power Lifting 支持最高 3,000 W 阻性负载</li>
+<li><strong>接口</strong>：共 10 个输出口，含 12V/30A Anderson 口，DC 侧可直接带车载冰箱与电台</li>
+<li><strong>补能</strong>：AC、太阳能、车充三路，太阳能最高 1,000 W 输入</li>
+<li><strong>节点</strong>：12 月 10 日在美国上市</li>
+</ul>
+<p class="src"><span class="lbl">来源</span> <a href="https://www.prnewswire.com/news-releases/bluetti-debuts-the-elite-200-mini-portable-power-station-now-available-in-the-us-302963097.html" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-a715ed73b3d5" data-goatcounter-title="PR Newswire">PR Newswire</a></p>
+<p class="feat"><span class="lbl">特点</span> 2 kWh 档第一次把体积做到 22.9 L，输出从 2 kW 级退到 1.5 kW，说明省下来的空间主要来自电芯排布与风道压缩，而不是电芯能量密度提升。</p>
+</article><article class="entry">
+<h3 class="entry-head" id="item-1-2"><span class="idx">2</span><span class="vendor">BLUETTI</span><span class="dash"> —— </span><span class="etitle">Elite 30 mini 把 140 W 伸缩线做成机身结构件</span></h3>
+<ul class="pts">
+<li><strong>容量与输出</strong>：288 Wh，300 W 额定 AC，Power Lifting 最高 600 W</li>
+<li><strong>形态</strong>：3.3 kg 竖立式机身，可放桌面、车载与随身携带，配肩带选件</li>
+<li><strong>自带线</strong>：内置可伸缩 140 W 双向 USB-C 线，标称可拉伸 10,000 次</li>
+<li><strong>接口</strong>：另有 2 个 140 W 双向 USB-C，合计 7 个输出口，含 USB-A、AC 与 12V 车充</li>
+<li><strong>补能</strong>：AC、太阳能、车充三种方式</li>
+<li><strong>节点</strong>：12 月 4 日发布</li>
+</ul>
+<p class="src"><span class="lbl">来源</span> <a href="https://enmobile.prnasia.com/releases/apac/bluetti-introduces-elite-30-mini-bringing-portable-power-into-everyday-life-559261.shtml" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-254ff12fbd04" data-goatcounter-title="PR Newswire APAC">PR Newswire APAC</a></p>
+<p class="feat"><span class="lbl">特点</span> 把线材收纳做成内置卷线结构，10,000 次伸缩对卷簧疲劳与线缆弯折半径提出了新的结构寿命指标。</p>
+</article><article class="entry">
+<h3 class="entry-head" id="item-1-3"><span class="idx">3</span><span class="vendor">EcoFlow</span><span class="dash"> —— </span><span class="etitle">DELTA 3800 Gen4 把 3.7 kWh 留在单机手提形态</span></h3>
+<ul class="pts">
+<li><strong>容量与体系</strong>：3,763 Wh 磷酸铁锂</li>
+<li><strong>输出</strong>：3,600 W 连续，峰值 7,200 W</li>
+<li><strong>输入</strong>：AC 充电功率 1,800 W</li>
+<li><strong>形态重量</strong>：67.5 lb（30.6 kg），120 V 输出版本，面向北美家储与离网</li>
+<li><strong>定位</strong>：替代小型发电机，覆盖家电级持续负载</li>
+</ul>
+<p class="src"><span class="lbl">来源</span> <a href="https://www.amporahub.com/news/ecoflow-delta-3800-gen4-announced/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-661580e0b0fa" data-goatcounter-title="AmporaHub">AmporaHub</a></p>
+<p class="feat"><span class="lbl">特点</span> 容量上探到 3.7 kWh 仍保留单机手提形态，侧板加强筋与提手承力路径是这一档机器绕不开的结构矛盾。</p>
+</article></section><section class="card" id="sec-2"><div class="sec-head"><span class="sec-num">二</span><span class="sec-title">户用&amp;工商业储能与大机动态</span><span class="sec-count">4 条</span></div><article class="entry">
+<h3 class="entry-head" id="item-2-1"><span class="idx">1</span><span class="vendor">海尔新能源</span><span class="dash"> —— </span><span class="etitle">E-Stack (H) 261 把五个子系统塞进 1.4 ㎡ 单柜</span></h3>
+<ul class="pts">
+<li><strong>集成度</strong>：电池、PCS、控制、消防、液冷热管理全部集成在单柜内</li>
+<li><strong>容量与功率</strong>：125 kW / 261 kWh，314 Ah 磷酸铁锂电芯，循环寿命 ≥8,000 次</li>
+<li><strong>占地</strong>：整机占地 1.4 ㎡，单柜运输与现场安装</li>
+<li><strong>环境适应</strong>：IP55、C4 防腐（可选 C5）、−25~+55 ℃、最高海拔 4,000 m</li>
+<li><strong>认证</strong>：电池侧 IEC 62619 / IEC 63056，电气侧 EN 62477、EN 61000，运输 UN38.3，交流侧覆盖欧盟 20+ 与全球 30+ 国家并网认证</li>
+<li><strong>节点</strong>：12 月 3 日国际版全球上市</li>
+</ul>
+<p class="src"><span class="lbl">来源</span> <a href="http://m.toutiao.com/group/7714986248112243226/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-3f01106dd572" data-goatcounter-title="海尔新能源（今日头条）">海尔新能源（今日头条）</a></p>
+<p class="feat"><span class="lbl">特点</span> 1.4 ㎡ 占地意味着柜内可用空间被压到极限，维护面只能走前开门，检修通道宽度与热风排出方向必须提前跟场地一起定。</p>
+</article><article class="entry">
+<h3 class="entry-head" id="item-2-2"><span class="idx">2</span><span class="vendor">阳光电源</span><span class="dash"> —— </span><span class="etitle">PowerMatrix 在 52 ℃ 环境守住额定输出，除尘改成控制逻辑</span></h3>
+<ul class="pts">
+<li><strong>构成</strong>：415 kW MPPT 升压、9.6 MW PCS、7.14 MWh PowerTitan 3.0 储能系统</li>
+<li><strong>高温性能</strong>：PCS 单体 55 ℃、系统整体 52 ℃ 环境仍维持额定输出</li>
+<li><strong>防护</strong>：IP66，风扇可反向运转做 AI 辅助除尘</li>
+<li><strong>场景</strong>：11 月 26 日于阿布扎比发布，面向中东非沙尘与高温工况</li>
+<li><strong>平台侧</strong>：PowerTitan 3.0 为 20 尺集装箱集成方案，电池容量最高 7.14 MWh，提供 2 小时与 4 小时两种配置</li>
+</ul>
+<p class="src"><span class="lbl">来源</span> <a href="https://xn--q9ji3c6d676qnnlo0fgmgrr6k.com/2026/12/11/news-36989/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-d70765cc67fc" data-goatcounter-title="みんなの広報宣伝部">みんなの広報宣伝部</a> ｜ <a href="https://www.tmcnet.com/usubmit/2026/12/08/10492247.htm" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-6104498d880c" data-goatcounter-title="TMCnet">TMCnet</a></p>
+<p class="feat"><span class="lbl">特点</span> 把额定输出守到 52 ℃，散热风道与进风口防沙结构就是硬指标，除尘从定期维护动作变成随工况触发的控制动作。</p>
+</article><article class="entry">
+<h3 class="entry-head" id="item-2-3"><span class="idx">3</span><span class="vendor">比亚迪储能</span><span class="dash"> —— </span><span class="etitle">Haohan 用 2,710 Ah 刀片把 10 MWh 装进 20 尺柜的占地</span></h3>
+<ul class="pts">
+<li><strong>电芯</strong>：2,710 Ah 储能专用刀片电池</li>
+<li><strong>系统</strong>：Haohan 最小单元容量 14.5 MWh，10 MWh 配置可落在标准 20 尺柜的占地内</li>
+<li><strong>另一条线</strong>：MC Cube-XT 采用 1,980 Ah 储能刀片，配 GC Flux PCS 2.0 组成 GC Block，单块容量 62 MWh</li>
+<li><strong>取向</strong>：同容量下更少舱体、更小占地，压低土建与运维支出</li>
+<li><strong>节点</strong>：12 月上旬马德里展会期间集中披露</li>
+</ul>
+<p class="src"><span class="lbl">来源</span> <a href="https://www.evlithium.com/lifepo4-battery-news/byd-energy-storage-bess-madrid-2026.html" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-b7a7374ef07a" data-goatcounter-title="Evlithium">Evlithium</a> ｜ <a href="https://szxhbattery.com/info-detail/byd-energy-storage-brings-grid-and-home-bess-to-madrid" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-392d0a0edab2" data-goatcounter-title="Starmax">Starmax</a></p>
+<p class="feat"><span class="lbl">特点</span> 单体做到 2,710 Ah，等于把&quot;电芯数量&quot;换成&quot;结构件数量&quot;，舱内梁、托架与液冷回路的规格都要按更大单体重新核算。</p>
+</article><article class="entry">
+<h3 class="entry-head" id="item-2-4"><span class="idx">4</span><span class="vendor">华为数字能源</span><span class="dash"> —— </span><span class="etitle">LUTERRA 把变压器站拉进子阵级大规模火烧测试</span></h3>
+<ul class="pts">
+<li><strong>测试</strong>：由 SGS 组织实施，2026 年 10 月 30 日完成，行业首次在子阵级大规模火烧测试中纳入变压器站</li>
+<li><strong>对象</strong>：下一代智能组串式构网储能平台 LUTERRA</li>
+<li><strong>目的</strong>：验证极高能量密度下的系统级消防安全边界</li>
+<li><strong>背景</strong>：2026 年 6 月 Intersolar Europe 首发该平台，主打更高能量密度</li>
+<li><strong>节点</strong>：12 月 9 日公布测试结论</li>
+</ul>
+<p class="src"><span class="lbl">来源</span> <a href="https://www.prnewswire.com/ae/news-releases/tested-by-fire-proven-at-sub-array-level--huawei-successfully-completes-the-industrys-first-sub-array-level-including-transformer-station-large-scale-fire-test-for-luterra-grid-forming-ess-302962044.html" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-37cde5d5bf74" data-goatcounter-title="PR Newswire">PR Newswire</a></p>
+<p class="feat"><span class="lbl">特点</span> 把变压器站纳入测试范围，等于承认&quot;子阵&quot;才是火灾蔓延的真实单元，舱间距与防火墙要按子阵排布而不是按单柜排布。</p>
+</article></section><section class="card" id="sec-3"><div class="sec-head"><span class="sec-num">三</span><span class="sec-title">电池与材料技术突破</span><span class="sec-count">4 条</span></div><article class="entry">
+<h3 class="entry-head" id="item-3-1"><span class="idx">1</span><span class="vendor">宁德时代</span><span class="dash"> —— </span><span class="etitle">钠电储能系统批量下线，钠锂同尺寸可切换</span></h3>
+<ul class="pts">
+<li><strong>状态</strong>：12 月 10 日披露钠电储能系统批量下线，首批已发运并进入整站交付阶段</li>
+<li><strong>电芯</strong>：循环次数可达 15,000 次，宽温域运行，攻克硬碳电极水分控制与产气难题</li>
+<li><strong>系统形态</strong>：由直流舱与升压变流一体机构成</li>
+<li><strong>兼容性</strong>：支持钠电与锂电同尺寸、灵活切换</li>
+<li><strong>寿命</strong>：按一天一循环计算，等效使用寿命 20 年</li>
+<li><strong>落地项目</strong>：河北任丘 100 MW/400 MWh 磷酸铁锂+钠电混合独立储能试点</li>
+</ul>
+<p class="src"><span class="lbl">来源</span> <a href="https://www.cs.com.cn/ssgs/01/2026/12/10/detail_2026121010058104.html" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-3f0e7a34f178" data-goatcounter-title="中证网">中证网</a> ｜ <a href="https://www.automotiveworld.com/news/catl-sodium-ion-ess-moves-from-cells-to-full-systems/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-a48dd509cbbe" data-goatcounter-title="Automotive World">Automotive World</a></p>
+<p class="feat"><span class="lbl">特点</span> 钠锂同尺寸切换是结构侧最硬的一条约束，舱内托架、液冷接口与线束走向必须按两套电芯共用一套来设计。</p>
+</article><article class="entry">
+<h3 class="entry-head" id="item-3-2"><span class="idx">2</span><span class="vendor">宁德时代</span><span class="dash"> —— </span><span class="etitle">模塑箱体专利把梁端包进侧板，改的是箱体成型路线</span></h3>
+<ul class="pts">
+<li><strong>授权</strong>：2026 年 12 月 1 日获实用新型专利授权</li>
+<li><strong>结构</strong>：箱体件由底板与环绕侧板围成容纳腔，箱体采用模塑成型物料</li>
+<li><strong>关键做法</strong>：梁构件沿长度方向的端部被完全包覆在侧板内部</li>
+<li><strong>目的</strong>：扩大梁与箱体的结合区域，提升连接可靠性、改善整体承载性能</li>
+<li><strong>工艺</strong>：箱体可一体成型，减少零部件装配工序</li>
+<li><strong>节点</strong>：12 月 4 日公开专利信息</li>
+</ul>
+<p class="src"><span class="lbl">来源</span> <a href="https://stock.stockstar.com/RB2026120400006931.shtml" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-c9455b49222c" data-goatcounter-title="证券之星">证券之星</a></p>
+<p class="feat"><span class="lbl">特点</span> 把梁&quot;埋&quot;进模塑侧板，本质是把钣金焊接与螺接的梁柱关系换成注塑嵌件关系，模具精度与嵌件定位成为新的工艺门槛。</p>
+</article><article class="entry">
+<h3 class="entry-head" id="item-3-3"><span class="idx">3</span><span class="vendor">楚能新能源</span><span class="dash"> —— </span><span class="etitle">CTP3.0 把 104 颗 588 Ah 直接成箱，工序减 35%</span></h3>
+<ul class="pts">
+<li><strong>集成</strong>：CTP3.0 无模组方案，单包体积密度 280 Wh/L、额定能量 195.68 kWh</li>
+<li><strong>工艺</strong>：&quot;吸护双法&quot;与&quot;四步成块&quot;，104 颗 588 Ah 电芯一体化成箱</li>
+<li><strong>效率</strong>：生产工序缩减 35%，产线节拍提升至 60 JPH 以上</li>
+<li><strong>舱体</strong>：M6 预制舱搭载 588 Ah 电芯，多级变径平衡液冷回路，舱内工作温度稳定在 35 ℃ 以内</li>
+<li><strong>防护</strong>：IP55、C5-H 防腐涂层</li>
+<li><strong>节点</strong>：12 月 11 日发布</li>
+</ul>
+<p class="src"><span class="lbl">来源</span> <a href="http://m.toutiao.com/group/7717980154978435611/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-a36562b342ac" data-goatcounter-title="楚能新能源（今日头条）">楚能新能源（今日头条）</a></p>
+<p class="feat"><span class="lbl">特点</span> 取消模组这一层结构件后，箱体刚度与液冷板平面度要独自承担原本由模组分摊的公差，成箱工装成为新的精度瓶颈。</p>
+</article><article class="entry">
+<h3 class="entry-head" id="item-3-4"><span class="idx">4</span><span class="vendor">高盟新材</span><span class="dash"> —— </span><span class="etitle">聚氨酯-环氧杂化结构胶专利瞄准高温模量</span></h3>
+<ul class="pts">
+<li><strong>类型</strong>：双组分结构胶，公开号 CN123234170A，2026 年 11 月申请</li>
+<li><strong>A 组分</strong>：聚碳酸酯多元醇、双酚 A 型聚醚多元醇、三官能与四官能聚醚多元醇、固化促进剂、催化剂、硅烷偶联剂、无机填料</li>
+<li><strong>B 组分</strong>：双酚 A 型环氧树脂、异氰酸酯、无机填料</li>
+<li><strong>机理</strong>：聚氨酯网络与环氧网络构建互穿网络结构</li>
+<li><strong>效果</strong>：相比传统聚氨酯结构胶，高温条件下的储能模量与力学强度提升，同时保持断裂伸长率</li>
+<li><strong>节点</strong>：12 月 8 日专利公开</li>
+</ul>
+<p class="src"><span class="lbl">来源</span> <a href="https://cj.sina.cn/article/norm_detail?url=https%3A%2F%2Ffinance.sina.com.cn%2Fstock%2Fbxjj%2F2026-12-08%2Fdoc-inkcmqtn2833645.shtml" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-a2114602da32" data-goatcounter-title="新浪财经">新浪财经</a></p>
+<p class="feat"><span class="lbl">特点</span> 储能柜夏季舱温长期在 40 ℃ 以上，胶的高温模量比常温剪切强度更接近真实失效边界，这也是杂化路线的着力点。</p>
+</article></section><section class="card" id="sec-4"><div class="sec-head"><span class="sec-num">四</span><span class="sec-title">安规与政策大事件</span><span class="sec-count">3 个地区</span></div><article class="entry">
+<h3 class="entry-head"><span class="rbadge">北美</span></h3>
+<ul class="pts">
+<li><strong>标准版本</strong>：UL 9540A 第 6 版 CSDS 提案于 2026 年 11 月 12 日发布，生效日定在 2027 年 1 月 1 日</li>
+<li><strong>方法变化</strong>：Section 10 收入明确的大规模火烧试验方法，与 NFPA 855 2026 版 Annex G.11 的指引对齐</li>
+<li><strong>范围收缩</strong>：非住宅 BESS 不再要求单元级测试，模块级之后直接进入安装级大规模火烧测试</li>
+<li><strong>新增条款</strong>：Annex C 增加针对 BESS 外壳的大规模爆燃试验</li>
+<li><strong>联动</strong>：已提案要求 UL 9540 把 9540A 版本号写入铭牌与安装说明</li>
+<li><strong>影响</strong>：同一台柜子只能对应一套分离距离与消防配置，跨版本复用认证的空间被封死</li>
+</ul>
+<p class="src"><span class="lbl">来源</span> <a href="https://www.shopulstandards.com/WhatsNew.aspx?UniqueKey=38549" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-5ee84ac4fcbf" data-goatcounter-title="UL Standards What&#x27;s New">UL Standards What&#x27;s New</a> ｜ <a href="https://www.ul.com/thecodeauthority/knowledge/understanding-UL-9540A-NFPA-855" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-748524f16b95" data-goatcounter-title="UL Solutions">UL Solutions</a></p>
+<p class="feat"><span class="lbl">特点</span> 版本号进铭牌这条一旦落地，结构侧改一版箱体就得重新对应一次分离距离，等于把&quot;改模&quot;和&quot;改认证&quot;绑在一起。</p>
+</article><article class="entry">
+<h3 class="entry-head"><span class="rbadge">欧洲</span></h3>
+<ul class="pts">
+<li><strong>电池护照</strong>：2027 年 2 月 18 日起对相关电池类别强制实施</li>
+<li><strong>基础设施</strong>：DPP 注册系统已于 2026 年 7 月 20 日投入运行</li>
+<li><strong>过渡节奏</strong>：标签要求自 2026 年起先行，二维码自 2027 年起</li>
+<li><strong>法规文本</strong>：EU 2023/1542 综合版于 2026 年 8 月 13 日更新</li>
+<li><strong>影响</strong>：护照字段把可拆解与可维修性变成需要申报的数据项</li>
+</ul>
+<p class="src"><span class="lbl">来源</span> <a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/batteries_en" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-722443ef408e" data-goatcounter-title="欧盟委员会">欧盟委员会</a> ｜ <a href="http://publications.europa.eu/resource/cellar/d86c4599-ac88-11f1-b9e5-01aa75ed71a1.0007.02/DOC_1" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-000c45e73658" data-goatcounter-title="EUR-Lex 综合版">EUR-Lex 综合版</a></p>
+<p class="feat"><span class="lbl">特点</span> 护照要求把拆解路径写进数据字段，结构设计要在开模前就确定螺钉可达性与模块更换顺序。</p>
+</article><article class="entry">
+<h3 class="entry-head"><span class="rbadge">日本</span></h3>
+<ul class="pts">
+<li><strong>通报</strong>：2026 年 11 月 24 日通报《电器和材料安全法》实施令、实施条例及技术标准部长令修订案</li>
+<li><strong>新增品类</strong>：单位体积能量密度不低于 400 Wh/L 的移动电源被指定为&quot;指定电器及材料&quot;</li>
+<li><strong>新标准</strong>：建立电池单元质量控制的技术标准，合格检查须新增提交相关文件</li>
+<li><strong>过渡期</strong>：制造与进口过渡期 6 个月，销售过渡期 1 年</li>
+<li><strong>评议</strong>：评议期截止 2027 年 1 月 23 日</li>
+</ul>
+<p class="src"><span class="lbl">来源</span> <a href="https://ccpit.nanjing.gov.cn/jmzx/202611/t20261127_6050773.html" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-ecb0bb8a0b86" data-goatcounter-title="中国贸促会南京分会">中国贸促会南京分会</a></p>
+<p class="feat"><span class="lbl">特点</span> 400 Wh/L 这条线正好卡在便携电源高密机型的门口，机壳内堆得越密，越早被纳入指定电器范围。</p>
+</article></section><section class="card" id="sec-5"><div class="sec-head"><span class="sec-num">五</span><span class="sec-title">对华宝新能（Jackery）结构与产品定义的启发</span><span class="sec-count">3 条</span></div><article class="entry">
+<h3 class="entry-head" id="item-5-1"><span class="idx">1</span>让 Explorer 系列按&quot;子阵&quot;而不是&quot;单机&quot;做间距与泄压设计</h3>
+<p>华为把变压器站拉进子阵级火烧测试，说明监管看的是子阵整体的蔓延路径。Explorer 2000 v2 与 Plus v2 的下一代箱体，可以先把电芯间、模组间与箱体间的膨胀余量、泄压口方向画成一张覆盖整组并机的图，再决定加强筋与隔板位置；并机场景下的机间距离应按最坏工况定，而不是按单机认证的最小值。</p>
+</article><article class="entry">
+<h3 class="entry-head" id="item-5-2"><span class="idx">2</span>HomePower / SolarVault 的舱体密度要跟检修面一起定</h3>
+<p>比亚迪把 10 MWh 放进 20 尺柜占地、海尔把五个子系统压进 1.4 ㎡，都是&quot;密度换维护难度&quot;的同一道题。HomePower 与 SolarVault 在定义柜体尺寸时，建议把前开门所需的最小检修通道、热风排出方向、以及液冷管路接头可达性做成三条硬约束写进规格书，避免后期靠现场调整。</p>
+</article><article class="entry">
+<h3 class="entry-head" id="item-5-3"><span class="idx">3</span>FridgeGuard / SolarSaga 可以先用注塑箱体加嵌件梁试水</h3>
+<p>宁德时代的模塑箱体专利把梁端包进侧板，高盟的杂化结构胶把高温模量做上去，两条路线合起来指向&quot;少钣金、多注塑、胶承担结构&quot;的小体量产品。FridgeGuard 与 SolarSaga 这类产量稳定的配件，可以先在一两个型号上验证注塑箱体加嵌件梁的承载与拆解性，把钣金件数量与工序压下来，再决定是否推到 Explorer 主线上。<br>
+—— 本消息由自动化脚本生成并推送，检索与撰稿由 Doubao 完成</p>
+</article></section></main></div><div class="view view-plain"><main><h1>[行业资讯] 储能结构周报（2026-12-14）</h1>
+<blockquote>覆盖周期：2026-12-07 ~ 2026-12-14 ｜ 面向储能结构工程师</blockquote>
+<h2 id="p-1">一、便携&amp;阳台储能竞品动态</h2>
+<h3 id="p-item-1-1">1. <strong>BLUETTI</strong> —— Elite 200 mini 把 2 kWh 压进 22.9 L，代价是输出降到 1.5 kW</h3>
+<ul><li><strong>容量与电芯</strong>：2,009.6 Wh 磷酸铁锂，标称 6,000 次以上循环，官方折算约 17 年使用</li><li><strong>体积重量</strong>：22.9 L、18.8 kg（41.4 lb），相比 Elite 200 V2 体积减 19%、重量减 22%</li><li><strong>输出</strong>：1,500 W 连续 AC，Power Lifting 支持最高 3,000 W 阻性负载</li><li><strong>接口</strong>：共 10 个输出口，含 12V/30A Anderson 口，DC 侧可直接带车载冰箱与电台</li><li><strong>补能</strong>：AC、太阳能、车充三路，太阳能最高 1,000 W 输入</li><li><strong>节点</strong>：12 月 10 日在美国上市</li></ul>
+<p><strong>来源</strong>：<a href="https://www.prnewswire.com/news-releases/bluetti-debuts-the-elite-200-mini-portable-power-station-now-available-in-the-us-302963097.html" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-a715ed73b3d5" data-goatcounter-title="PR Newswire">PR Newswire</a></p>
+<p><strong>特点</strong>：2 kWh 档第一次把体积做到 22.9 L，输出从 2 kW 级退到 1.5 kW，说明省下来的空间主要来自电芯排布与风道压缩，而不是电芯能量密度提升。</p>
+<h3 id="p-item-1-2">2. <strong>BLUETTI</strong> —— Elite 30 mini 把 140 W 伸缩线做成机身结构件</h3>
+<ul><li><strong>容量与输出</strong>：288 Wh，300 W 额定 AC，Power Lifting 最高 600 W</li><li><strong>形态</strong>：3.3 kg 竖立式机身，可放桌面、车载与随身携带，配肩带选件</li><li><strong>自带线</strong>：内置可伸缩 140 W 双向 USB-C 线，标称可拉伸 10,000 次</li><li><strong>接口</strong>：另有 2 个 140 W 双向 USB-C，合计 7 个输出口，含 USB-A、AC 与 12V 车充</li><li><strong>补能</strong>：AC、太阳能、车充三种方式</li><li><strong>节点</strong>：12 月 4 日发布</li></ul>
+<p><strong>来源</strong>：<a href="https://enmobile.prnasia.com/releases/apac/bluetti-introduces-elite-30-mini-bringing-portable-power-into-everyday-life-559261.shtml" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-254ff12fbd04" data-goatcounter-title="PR Newswire APAC">PR Newswire APAC</a></p>
+<p><strong>特点</strong>：把线材收纳做成内置卷线结构，10,000 次伸缩对卷簧疲劳与线缆弯折半径提出了新的结构寿命指标。</p>
+<h3 id="p-item-1-3">3. <strong>EcoFlow</strong> —— DELTA 3800 Gen4 把 3.7 kWh 留在单机手提形态</h3>
+<ul><li><strong>容量与体系</strong>：3,763 Wh 磷酸铁锂</li><li><strong>输出</strong>：3,600 W 连续，峰值 7,200 W</li><li><strong>输入</strong>：AC 充电功率 1,800 W</li><li><strong>形态重量</strong>：67.5 lb（30.6 kg），120 V 输出版本，面向北美家储与离网</li><li><strong>定位</strong>：替代小型发电机，覆盖家电级持续负载</li></ul>
+<p><strong>来源</strong>：<a href="https://www.amporahub.com/news/ecoflow-delta-3800-gen4-announced/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-661580e0b0fa" data-goatcounter-title="AmporaHub">AmporaHub</a></p>
+<p><strong>特点</strong>：容量上探到 3.7 kWh 仍保留单机手提形态，侧板加强筋与提手承力路径是这一档机器绕不开的结构矛盾。</p>
+<h2 id="p-2">二、户用&amp;工商业储能与大机动态</h2>
+<h3 id="p-item-2-1">1. <strong>海尔新能源</strong> —— E-Stack (H) 261 把五个子系统塞进 1.4 ㎡ 单柜</h3>
+<ul><li><strong>集成度</strong>：电池、PCS、控制、消防、液冷热管理全部集成在单柜内</li><li><strong>容量与功率</strong>：125 kW / 261 kWh，314 Ah 磷酸铁锂电芯，循环寿命 ≥8,000 次</li><li><strong>占地</strong>：整机占地 1.4 ㎡，单柜运输与现场安装</li><li><strong>环境适应</strong>：IP55、C4 防腐（可选 C5）、−25~+55 ℃、最高海拔 4,000 m</li><li><strong>认证</strong>：电池侧 IEC 62619 / IEC 63056，电气侧 EN 62477、EN 61000，运输 UN38.3，交流侧覆盖欧盟 20+ 与全球 30+ 国家并网认证</li><li><strong>节点</strong>：12 月 3 日国际版全球上市</li></ul>
+<p><strong>来源</strong>：<a href="http://m.toutiao.com/group/7714986248112243226/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-3f01106dd572" data-goatcounter-title="海尔新能源（今日头条）">海尔新能源（今日头条）</a></p>
+<p><strong>特点</strong>：1.4 ㎡ 占地意味着柜内可用空间被压到极限，维护面只能走前开门，检修通道宽度与热风排出方向必须提前跟场地一起定。</p>
+<h3 id="p-item-2-2">2. <strong>阳光电源</strong> —— PowerMatrix 在 52 ℃ 环境守住额定输出，除尘改成控制逻辑</h3>
+<ul><li><strong>构成</strong>：415 kW MPPT 升压、9.6 MW PCS、7.14 MWh PowerTitan 3.0 储能系统</li><li><strong>高温性能</strong>：PCS 单体 55 ℃、系统整体 52 ℃ 环境仍维持额定输出</li><li><strong>防护</strong>：IP66，风扇可反向运转做 AI 辅助除尘</li><li><strong>场景</strong>：11 月 26 日于阿布扎比发布，面向中东非沙尘与高温工况</li><li><strong>平台侧</strong>：PowerTitan 3.0 为 20 尺集装箱集成方案，电池容量最高 7.14 MWh，提供 2 小时与 4 小时两种配置</li></ul>
+<p><strong>来源</strong>：<a href="https://xn--q9ji3c6d676qnnlo0fgmgrr6k.com/2026/12/11/news-36989/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-d70765cc67fc" data-goatcounter-title="みんなの広報宣伝部">みんなの広報宣伝部</a> ｜ <a href="https://www.tmcnet.com/usubmit/2026/12/08/10492247.htm" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-6104498d880c" data-goatcounter-title="TMCnet">TMCnet</a></p>
+<p><strong>特点</strong>：把额定输出守到 52 ℃，散热风道与进风口防沙结构就是硬指标，除尘从定期维护动作变成随工况触发的控制动作。</p>
+<h3 id="p-item-2-3">3. <strong>比亚迪储能</strong> —— Haohan 用 2,710 Ah 刀片把 10 MWh 装进 20 尺柜的占地</h3>
+<ul><li><strong>电芯</strong>：2,710 Ah 储能专用刀片电池</li><li><strong>系统</strong>：Haohan 最小单元容量 14.5 MWh，10 MWh 配置可落在标准 20 尺柜的占地内</li><li><strong>另一条线</strong>：MC Cube-XT 采用 1,980 Ah 储能刀片，配 GC Flux PCS 2.0 组成 GC Block，单块容量 62 MWh</li><li><strong>取向</strong>：同容量下更少舱体、更小占地，压低土建与运维支出</li><li><strong>节点</strong>：12 月上旬马德里展会期间集中披露</li></ul>
+<p><strong>来源</strong>：<a href="https://www.evlithium.com/lifepo4-battery-news/byd-energy-storage-bess-madrid-2026.html" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-b7a7374ef07a" data-goatcounter-title="Evlithium">Evlithium</a> ｜ <a href="https://szxhbattery.com/info-detail/byd-energy-storage-brings-grid-and-home-bess-to-madrid" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-392d0a0edab2" data-goatcounter-title="Starmax">Starmax</a></p>
+<p><strong>特点</strong>：单体做到 2,710 Ah，等于把&quot;电芯数量&quot;换成&quot;结构件数量&quot;，舱内梁、托架与液冷回路的规格都要按更大单体重新核算。</p>
+<h3 id="p-item-2-4">4. <strong>华为数字能源</strong> —— LUTERRA 把变压器站拉进子阵级大规模火烧测试</h3>
+<ul><li><strong>测试</strong>：由 SGS 组织实施，2026 年 10 月 30 日完成，行业首次在子阵级大规模火烧测试中纳入变压器站</li><li><strong>对象</strong>：下一代智能组串式构网储能平台 LUTERRA</li><li><strong>目的</strong>：验证极高能量密度下的系统级消防安全边界</li><li><strong>背景</strong>：2026 年 6 月 Intersolar Europe 首发该平台，主打更高能量密度</li><li><strong>节点</strong>：12 月 9 日公布测试结论</li></ul>
+<p><strong>来源</strong>：<a href="https://www.prnewswire.com/ae/news-releases/tested-by-fire-proven-at-sub-array-level--huawei-successfully-completes-the-industrys-first-sub-array-level-including-transformer-station-large-scale-fire-test-for-luterra-grid-forming-ess-302962044.html" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-37cde5d5bf74" data-goatcounter-title="PR Newswire">PR Newswire</a></p>
+<p><strong>特点</strong>：把变压器站纳入测试范围，等于承认&quot;子阵&quot;才是火灾蔓延的真实单元，舱间距与防火墙要按子阵排布而不是按单柜排布。</p>
+<h2 id="p-3">三、电池与材料技术突破</h2>
+<h3 id="p-item-3-1">1. <strong>宁德时代</strong> —— 钠电储能系统批量下线，钠锂同尺寸可切换</h3>
+<ul><li><strong>状态</strong>：12 月 10 日披露钠电储能系统批量下线，首批已发运并进入整站交付阶段</li><li><strong>电芯</strong>：循环次数可达 15,000 次，宽温域运行，攻克硬碳电极水分控制与产气难题</li><li><strong>系统形态</strong>：由直流舱与升压变流一体机构成</li><li><strong>兼容性</strong>：支持钠电与锂电同尺寸、灵活切换</li><li><strong>寿命</strong>：按一天一循环计算，等效使用寿命 20 年</li><li><strong>落地项目</strong>：河北任丘 100 MW/400 MWh 磷酸铁锂+钠电混合独立储能试点</li></ul>
+<p><strong>来源</strong>：<a href="https://www.cs.com.cn/ssgs/01/2026/12/10/detail_2026121010058104.html" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-3f0e7a34f178" data-goatcounter-title="中证网">中证网</a> ｜ <a href="https://www.automotiveworld.com/news/catl-sodium-ion-ess-moves-from-cells-to-full-systems/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-a48dd509cbbe" data-goatcounter-title="Automotive World">Automotive World</a></p>
+<p><strong>特点</strong>：钠锂同尺寸切换是结构侧最硬的一条约束，舱内托架、液冷接口与线束走向必须按两套电芯共用一套来设计。</p>
+<h3 id="p-item-3-2">2. <strong>宁德时代</strong> —— 模塑箱体专利把梁端包进侧板，改的是箱体成型路线</h3>
+<ul><li><strong>授权</strong>：2026 年 12 月 1 日获实用新型专利授权</li><li><strong>结构</strong>：箱体件由底板与环绕侧板围成容纳腔，箱体采用模塑成型物料</li><li><strong>关键做法</strong>：梁构件沿长度方向的端部被完全包覆在侧板内部</li><li><strong>目的</strong>：扩大梁与箱体的结合区域，提升连接可靠性、改善整体承载性能</li><li><strong>工艺</strong>：箱体可一体成型，减少零部件装配工序</li><li><strong>节点</strong>：12 月 4 日公开专利信息</li></ul>
+<p><strong>来源</strong>：<a href="https://stock.stockstar.com/RB2026120400006931.shtml" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-c9455b49222c" data-goatcounter-title="证券之星">证券之星</a></p>
+<p><strong>特点</strong>：把梁&quot;埋&quot;进模塑侧板，本质是把钣金焊接与螺接的梁柱关系换成注塑嵌件关系，模具精度与嵌件定位成为新的工艺门槛。</p>
+<h3 id="p-item-3-3">3. <strong>楚能新能源</strong> —— CTP3.0 把 104 颗 588 Ah 直接成箱，工序减 35%</h3>
+<ul><li><strong>集成</strong>：CTP3.0 无模组方案，单包体积密度 280 Wh/L、额定能量 195.68 kWh</li><li><strong>工艺</strong>：&quot;吸护双法&quot;与&quot;四步成块&quot;，104 颗 588 Ah 电芯一体化成箱</li><li><strong>效率</strong>：生产工序缩减 35%，产线节拍提升至 60 JPH 以上</li><li><strong>舱体</strong>：M6 预制舱搭载 588 Ah 电芯，多级变径平衡液冷回路，舱内工作温度稳定在 35 ℃ 以内</li><li><strong>防护</strong>：IP55、C5-H 防腐涂层</li><li><strong>节点</strong>：12 月 11 日发布</li></ul>
+<p><strong>来源</strong>：<a href="http://m.toutiao.com/group/7717980154978435611/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-a36562b342ac" data-goatcounter-title="楚能新能源（今日头条）">楚能新能源（今日头条）</a></p>
+<p><strong>特点</strong>：取消模组这一层结构件后，箱体刚度与液冷板平面度要独自承担原本由模组分摊的公差，成箱工装成为新的精度瓶颈。</p>
+<h3 id="p-item-3-4">4. <strong>高盟新材</strong> —— 聚氨酯-环氧杂化结构胶专利瞄准高温模量</h3>
+<ul><li><strong>类型</strong>：双组分结构胶，公开号 CN123234170A，2026 年 11 月申请</li><li><strong>A 组分</strong>：聚碳酸酯多元醇、双酚 A 型聚醚多元醇、三官能与四官能聚醚多元醇、固化促进剂、催化剂、硅烷偶联剂、无机填料</li><li><strong>B 组分</strong>：双酚 A 型环氧树脂、异氰酸酯、无机填料</li><li><strong>机理</strong>：聚氨酯网络与环氧网络构建互穿网络结构</li><li><strong>效果</strong>：相比传统聚氨酯结构胶，高温条件下的储能模量与力学强度提升，同时保持断裂伸长率</li><li><strong>节点</strong>：12 月 8 日专利公开</li></ul>
+<p><strong>来源</strong>：<a href="https://cj.sina.cn/article/norm_detail?url=https%3A%2F%2Ffinance.sina.com.cn%2Fstock%2Fbxjj%2F2026-12-08%2Fdoc-inkcmqtn2833645.shtml" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-a2114602da32" data-goatcounter-title="新浪财经">新浪财经</a></p>
+<p><strong>特点</strong>：储能柜夏季舱温长期在 40 ℃ 以上，胶的高温模量比常温剪切强度更接近真实失效边界，这也是杂化路线的着力点。</p>
+<h2 id="p-4">四、安规与政策大事件</h2>
+<p><strong>北美</strong></p>
+<ul><li><strong>标准版本</strong>：UL 9540A 第 6 版 CSDS 提案于 2026 年 11 月 12 日发布，生效日定在 2027 年 1 月 1 日</li><li><strong>方法变化</strong>：Section 10 收入明确的大规模火烧试验方法，与 NFPA 855 2026 版 Annex G.11 的指引对齐</li><li><strong>范围收缩</strong>：非住宅 BESS 不再要求单元级测试，模块级之后直接进入安装级大规模火烧测试</li><li><strong>新增条款</strong>：Annex C 增加针对 BESS 外壳的大规模爆燃试验</li><li><strong>联动</strong>：已提案要求 UL 9540 把 9540A 版本号写入铭牌与安装说明</li><li><strong>影响</strong>：同一台柜子只能对应一套分离距离与消防配置，跨版本复用认证的空间被封死</li></ul>
+<p><strong>来源</strong>：<a href="https://www.shopulstandards.com/WhatsNew.aspx?UniqueKey=38549" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-5ee84ac4fcbf" data-goatcounter-title="UL Standards What&#x27;s New">UL Standards What&#x27;s New</a> ｜ <a href="https://www.ul.com/thecodeauthority/knowledge/understanding-UL-9540A-NFPA-855" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-748524f16b95" data-goatcounter-title="UL Solutions">UL Solutions</a></p>
+<p><strong>特点</strong>：版本号进铭牌这条一旦落地，结构侧改一版箱体就得重新对应一次分离距离，等于把&quot;改模&quot;和&quot;改认证&quot;绑在一起。</p>
+<p><strong>欧洲</strong></p>
+<ul><li><strong>电池护照</strong>：2027 年 2 月 18 日起对相关电池类别强制实施</li><li><strong>基础设施</strong>：DPP 注册系统已于 2026 年 7 月 20 日投入运行</li><li><strong>过渡节奏</strong>：标签要求自 2026 年起先行，二维码自 2027 年起</li><li><strong>法规文本</strong>：EU 2023/1542 综合版于 2026 年 8 月 13 日更新</li><li><strong>影响</strong>：护照字段把可拆解与可维修性变成需要申报的数据项</li></ul>
+<p><strong>来源</strong>：<a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/batteries_en" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-722443ef408e" data-goatcounter-title="欧盟委员会">欧盟委员会</a> ｜ <a href="http://publications.europa.eu/resource/cellar/d86c4599-ac88-11f1-b9e5-01aa75ed71a1.0007.02/DOC_1" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-000c45e73658" data-goatcounter-title="EUR-Lex 综合版">EUR-Lex 综合版</a></p>
+<p><strong>特点</strong>：护照要求把拆解路径写进数据字段，结构设计要在开模前就确定螺钉可达性与模块更换顺序。</p>
+<p><strong>日本</strong></p>
+<ul><li><strong>通报</strong>：2026 年 11 月 24 日通报《电器和材料安全法》实施令、实施条例及技术标准部长令修订案</li><li><strong>新增品类</strong>：单位体积能量密度不低于 400 Wh/L 的移动电源被指定为&quot;指定电器及材料&quot;</li><li><strong>新标准</strong>：建立电池单元质量控制的技术标准，合格检查须新增提交相关文件</li><li><strong>过渡期</strong>：制造与进口过渡期 6 个月，销售过渡期 1 年</li><li><strong>评议</strong>：评议期截止 2027 年 1 月 23 日</li></ul>
+<p><strong>来源</strong>：<a href="https://ccpit.nanjing.gov.cn/jmzx/202611/t20261127_6050773.html" target="_blank" rel="noopener noreferrer" data-goatcounter-click="source-ecb0bb8a0b86" data-goatcounter-title="中国贸促会南京分会">中国贸促会南京分会</a></p>
+<p><strong>特点</strong>：400 Wh/L 这条线正好卡在便携电源高密机型的门口，机壳内堆得越密，越早被纳入指定电器范围。</p>
+<h2 id="p-5">五、对华宝新能（Jackery）结构与产品定义的启发</h2>
+<h3 id="p-item-5-1">1. 让 Explorer 系列按&quot;子阵&quot;而不是&quot;单机&quot;做间距与泄压设计</h3>
+<p>华为把变压器站拉进子阵级火烧测试，说明监管看的是子阵整体的蔓延路径。Explorer 2000 v2 与 Plus v2 的下一代箱体，可以先把电芯间、模组间与箱体间的膨胀余量、泄压口方向画成一张覆盖整组并机的图，再决定加强筋与隔板位置；并机场景下的机间距离应按最坏工况定，而不是按单机认证的最小值。</p>
+<h3 id="p-item-5-2">2. HomePower / SolarVault 的舱体密度要跟检修面一起定</h3>
+<p>比亚迪把 10 MWh 放进 20 尺柜占地、海尔把五个子系统压进 1.4 ㎡，都是&quot;密度换维护难度&quot;的同一道题。HomePower 与 SolarVault 在定义柜体尺寸时，建议把前开门所需的最小检修通道、热风排出方向、以及液冷管路接头可达性做成三条硬约束写进规格书，避免后期靠现场调整。</p>
+<h3 id="p-item-5-3">3. FridgeGuard / SolarSaga 可以先用注塑箱体加嵌件梁试水</h3>
+<p>宁德时代的模塑箱体专利把梁端包进侧板，高盟的杂化结构胶把高温模量做上去，两条路线合起来指向&quot;少钣金、多注塑、胶承担结构&quot;的小体量产品。FridgeGuard 与 SolarSaga 这类产量稳定的配件，可以先在一两个型号上验证注塑箱体加嵌件梁的承载与拆解性，把钣金件数量与工序压下来，再决定是否推到 Explorer 主线上。</p>
+<p>—— 本消息由自动化脚本生成并推送，检索与撰稿由 Doubao 完成</p></main></div>
+<footer>本页由脚本自动生成 ｜ 检索源：Perplexity sonar-pro-search</footer>
+</div>
+</body>
+</html>
